@@ -1,110 +1,174 @@
-// src/components/Header.tsx
+// src/components/Header.tsx — HENDRIX PENKA
 "use client";
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { useLanguage } from '@/hooks/useLanguage';
-import LanguageSwitcher from './LanguageSwitcher';
-import ThemeSwitcher from './ThemeSwitcher';
+import { useTheme } from 'next-themes';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Sun, Moon, Globe } from 'lucide-react';
 
-const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const navItems = {
+  fr: [
+    { href: '#accueil', label: 'Accueil' },
+    { href: '#apropos', label: 'A propos' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#projets', label: 'Projets' },
+    { href: '#competences', label: 'Competences' },
+    { href: '#contact', label: 'Contact' },
+  ],
+  en: [
+    { href: '#accueil', label: 'Home' },
+    { href: '#apropos', label: 'About' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#projets', label: 'Projects' },
+    { href: '#competences', label: 'Skills' },
+    { href: '#contact', label: 'Contact' },
+  ],
+};
+
+export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { locale } = useLanguage();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { locale, setLocale } = useLanguage();
+  const { theme, setTheme } = useTheme();
 
-  // Correction du bug d'hydratation
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = locale === 'fr'
-    ? [
-        { href: '#experience', label: 'Expérience' },
-        { href: '#projects', label: 'Projets' },
-        { href: '#skills', label: 'Compétences' },
-        { href: '#contact', label: 'Contact' }
-      ]
-    : [
-        { href: '#experience', label: 'Experience' },
-        { href: '#projects', label: 'Projects' },
-        { href: '#skills', label: 'Skills' },
-        { href: '#contact', label: 'Contact' }
-      ];
+  const currentNavItems = locale === 'fr' ? navItems.fr : navItems.en;
+
+  const toggleLanguage = () => {
+    setLocale(locale === 'fr' ? 'en' : 'fr');
+  };
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
 
   return (
     <header
-      className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/90 dark:bg-[#1a1625]/90 backdrop-blur-md shadow-sm border-b border-light-border dark:border-dark-border'
-          : 'bg-white dark:bg-[#1a1625]'
+          ? 'bg-light-background/80 dark:bg-dark-background/80 backdrop-blur-lg shadow-lg shadow-accent/5'
+          : 'bg-transparent'
       }`}
     >
-      <nav className="container mx-auto px-6 py-4 flex justify-between items-center h-16">
-        
-        {/* Branding */}
-        <Link
-          href="#home"
-          className="text-xl font-bold tracking-tighter text-light-text dark:text-dark-text hover:text-accent transition-colors"
-        >
-          GABRIEL <span className="text-accent">NOMO.</span>
-        </Link>
+      <nav className="container mx-auto max-w-6xl px-6 py-4">
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <motion.a
+            href="#accueil"
+            className="text-2xl font-bold"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="gradient-text">HP</span>
+            <span className="text-light-muted dark:text-dark-muted">.</span>
+          </motion.a>
 
-        {/* Navigation Desktop - On n'affiche les liens que si mounted est true */}
-        <div className="hidden md:flex items-center space-x-8">
-          {mounted && navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-gray-600 dark:text-gray-300 transition-colors duration-200 hover:text-accent dark:hover:text-accent"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="flex items-center space-x-2 ml-4 pl-4 border-l border-gray-200 dark:border-gray-700">
-            <LanguageSwitcher />
-            <ThemeSwitcher />
-          </div>
-        </div>
-
-        {/* Bouton Mobile */}
-        <div className="flex items-center space-x-4 md:hidden">
-            <ThemeSwitcher />
-            <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-gray-600 dark:text-gray-300"
-            >
-                {isMobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                )}
-            </button>
-        </div>
-      </nav>
-
-      {/* Menu Mobile */}
-      {isMobileMenuOpen && mounted && (
-        <div className="md:hidden border-t border-light-border dark:border-dark-border bg-white dark:bg-[#1a1625]">
-          <div className="container mx-auto px-6 py-6 flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-sm font-medium text-gray-600 dark:text-gray-300 transition-colors duration-200 hover:text-accent dark:hover:text-accent"
-              >
-                {link.label}
-              </Link>
+          {/* Desktop Navigation */}
+          <motion.ul
+            className="hidden md:flex items-center gap-8"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            {currentNavItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="text-light-muted dark:text-dark-muted hover:text-accent transition-colors duration-300 text-sm font-medium relative group"
+                >
+                  {item.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
+                </a>
+              </li>
             ))}
-          </div>
+          </motion.ul>
+
+          {/* Actions */}
+          <motion.div
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Language Toggle */}
+            <button
+              onClick={toggleLanguage}
+              className="p-2 rounded-lg hover:bg-light-tertiary dark:hover:bg-dark-tertiary transition-colors duration-300"
+              aria-label="Toggle language"
+            >
+              <Globe className="w-5 h-5 text-light-muted dark:text-dark-muted" />
+            </button>
+
+            {/* Theme Toggle */}
+            {mounted && (
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-lg hover:bg-light-tertiary dark:hover:bg-dark-tertiary transition-colors duration-300"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-5 h-5 text-dark-muted" />
+                ) : (
+                  <Moon className="w-5 h-5 text-light-muted" />
+                )}
+              </button>
+            )}
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-light-tertiary dark:hover:bg-dark-tertiary transition-colors duration-300"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </motion.div>
         </div>
-      )}
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden mt-4 overflow-hidden"
+            >
+              <div className="glass-card rounded-2xl p-4">
+                <ul className="flex flex-col gap-2">
+                  {currentNavItems.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="block px-4 py-3 rounded-xl text-light-muted dark:text-dark-muted hover:text-accent hover:bg-accent/10 transition-all duration-300"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
     </header>
   );
-};
-
-export default Header;
+}

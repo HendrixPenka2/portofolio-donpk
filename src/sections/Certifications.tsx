@@ -1,59 +1,129 @@
-// src/sections/Certifications.tsx
-import { en } from '@/dictionaries/en';
-import { certificationsData } from '@/data';
-import Link from 'next/link';
-import Image from 'next/image'; // 1. Importer le composant Image
-import  { useEffect, useState } from 'react';
+// src/sections/Certifications.tsx — HENDRIX PENKA
+"use client";
 
-const Certifications = ({ dictionary }: { dictionary: typeof en }) => {
-  const [mounted, setMounted] = useState(false);
+import { motion } from 'framer-motion';
+import { useLanguage } from '@/hooks/useLanguage';
+import { Award, ExternalLink, Calendar } from 'lucide-react';
 
-  useEffect(() => { setMounted(true); }, []);
+interface Certification {
+  id: string;
+  platform: string;
+  year: string;
+  pdfUrl?: string;
+}
 
-  if (!mounted) return null;
+const certifications: Certification[] = [
+  {
+    id: 'java-epfl',
+    platform: 'EPFL - Coursera',
+    year: '2024',
+    pdfUrl: '/certifs/java-programming-certification.pdf',
+  },
+];
+
+const certificationTranslations = {
+  fr: {
+    title: 'Certifications',
+    subtitle: 'Mes certifications professionnelles',
+    viewCertificate: 'Voir le certificat',
+    certifications: {
+      'java-epfl': {
+        title: 'Java Programming',
+        description: 'Certification en programmation Java couvrant les concepts fondamentaux et avances du langage, la programmation orientee objet et les bonnes pratiques de developpement.',
+      },
+    },
+  },
+  en: {
+    title: 'Certifications',
+    subtitle: 'My professional certifications',
+    viewCertificate: 'View certificate',
+    certifications: {
+      'java-epfl': {
+        title: 'Java Programming',
+        description: 'Java programming certification covering fundamental and advanced language concepts, object-oriented programming, and development best practices.',
+      },
+    },
+  },
+};
+
+export default function Certifications() {
+  const { locale } = useLanguage();
+  const t = locale === 'fr' ? certificationTranslations.fr : certificationTranslations.en;
+
   return (
-    <section id="certifications" className="py-20 bg-light-secondary dark:bg-dark-secondary">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-center text-light-text dark:text-dark-text">
-          {dictionary.sectionTitles.certifications}
-        </h2>
+    <section id="certifications" className="section-padding bg-light-secondary dark:bg-dark-secondary">
+      <div className="container mx-auto max-w-6xl px-6">
+        {/* Section Header */}
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-sm font-bold uppercase tracking-widest text-accent mb-3">
+            {t.title}
+          </h2>
+          <p className="text-3xl md:text-4xl font-bold text-balance">
+            {t.subtitle}
+          </p>
+        </motion.div>
+
+        {/* Certifications Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {certificationsData.map(cert => {
-            const certText = dictionary.certifications[cert.id as keyof typeof dictionary.certifications];
+          {certifications.map((cert, index) => {
+            const certData = t.certifications[cert.id as keyof typeof t.certifications];
             return (
-              // On enveloppe la carte dans le lien
-              <Link 
-                key={cert.id} 
-                href={cert.pdfUrl || '#'} 
-                target="_blank" 
-                className="block bg-light-background dark:bg-dark-background rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden group"
+              <motion.div
+                key={cert.id}
+                className="glass-card-hover rounded-2xl overflow-hidden group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
               >
-                {/* 2. Conteneur pour l'image */}
-                <div className="relative h-40 w-full">
-                  <Image
-                    src={cert.imageUrl}
-                    alt={`Certificat: ${certText.title}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                  />
+                {/* Image Placeholder */}
+                <div className="aspect-video bg-gradient-to-br from-accent/20 to-secondary/20 relative flex items-center justify-center">
+                  <Award className="w-16 h-16 text-accent/50" />
                 </div>
-                
-                {/* 3. Conteneur pour le texte */}
+
+                {/* Content */}
                 <div className="p-6">
-                  <h3 className="font-bold text-light-text dark:text-dark-text mb-1">
-                    {certText.title}
+                  <h3 className="text-lg font-bold mb-2 group-hover:text-accent transition-colors">
+                    {certData.title}
                   </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {certText.institution}
+
+                  <p className="text-sm text-accent font-medium mb-3">
+                    {cert.platform}
                   </p>
+
+                  <p className="text-sm text-light-muted dark:text-dark-muted mb-4 line-clamp-3">
+                    {certData.description}
+                  </p>
+
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 text-sm text-light-muted dark:text-dark-muted">
+                      <Calendar className="w-4 h-4 text-accent" />
+                      {cert.year}
+                    </span>
+
+                    {cert.pdfUrl && (
+                      <a
+                        href={cert.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-accent hover:underline"
+                      >
+                        {t.viewCertificate}
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </Link>
+              </motion.div>
             );
           })}
         </div>
       </div>
     </section>
   );
-};
-export default Certifications;
+}

@@ -1,51 +1,61 @@
-// src/app/layout.tsx — STEVEN MBIAMY
+// src/app/layout.tsx — HENDRIX PENKA
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import "@/styles/global.css";
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import TopBar from '@/components/TopBar';
-import { Sora, Source_Code_Pro } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 
-const sora = Sora({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-sora',
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const sourceCodePro = Source_Code_Pro({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-source-code-pro',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "Steven Mbiamy | Développeur Fullstack | React.js · Next.js · Spring Boot",
-  description: "Portfolio de Steven Mbiamy, développeur fullstack spécialisé en React.js, Next.js et Spring Boot. Intégration API, interfaces performantes, coordination frontend/backend.",
+  title: "Hendrix Penka | Ingenieure Mobile & Fullstack | Flutter - React Native - Next.js",
+  description: "Portfolio de Hendrix Penka, ingenieure Mobile et Fullstack specialisee en Flutter, React Native et Next.js. Competente en IA appliquee et securite des systemes d'information.",
   keywords: [
-    "Développeur Fullstack",
-    "Steven Mbiamy",
-    "React.js",
+    "Ingenieure Mobile",
+    "Fullstack Developer",
+    "Hendrix Penka",
+    "Flutter",
+    "React Native",
     "Next.js",
     "Spring Boot",
     "ENSPY",
     "Cameroun",
-    "REST API",
-    "TypeScript",
-    "Django",
+    "Machine Learning",
+    "Deep Learning",
+    "Mobile Development",
   ],
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: "Steven Mbiamy | Développeur Fullstack",
-    description: "Interfaces web modernes et APIs robustes — React.js, Next.js, Spring Boot.",
-    siteName: "Portfolio Steven Mbiamy",
+    title: "Hendrix Penka | Ingenieure Mobile & Fullstack",
+    description: "Applications mobiles robustes et solutions web modernes — Flutter, React Native, Next.js, IA Appliquee.",
+    siteName: "Portfolio Hendrix Penka",
     locale: "fr_FR",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0f' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -54,18 +64,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sora.variable} ${sourceCodePro.variable}`} suppressHydrationWarning>
-      <body className="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-sans">
+    <html lang="fr" className={`${inter.variable} ${jetbrainsMono.variable} bg-light-background dark:bg-dark-background`} suppressHydrationWarning>
+      <body className="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-sans min-h-screen">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <LanguageProvider>
-            <TopBar />
             <Header />
-            <main className="pt-20 px-6 sm:px-8 lg:px-12 container mx-auto max-w-6xl">
+            <main>
               {children}
             </main>
             <Footer />
