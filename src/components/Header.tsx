@@ -39,8 +39,8 @@ const Header = () => {
     <header
       className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/90 dark:bg-[#1a1625]/90 backdrop-blur-md shadow-sm border-b border-light-border dark:border-dark-border'
-          : 'bg-white dark:bg-[#1a1625]'
+          ? 'bg-light-secondary/90 dark:bg-dark-secondary/90 backdrop-blur-md shadow-sm border-b border-light-border dark:border-dark-border'
+          : 'bg-light-secondary dark:bg-dark-secondary'
       }`}
     >
       <nav className="container mx-auto px-6 py-4 flex justify-between items-center h-16">
@@ -48,9 +48,9 @@ const Header = () => {
         {/* Branding */}
         <Link
           href="#home"
-          className="text-xl font-bold tracking-tighter text-light-text dark:text-dark-text hover:text-accent transition-colors"
+          className="text-lg font-bold tracking-tight text-light-text dark:text-dark-text hover:text-accent transition-colors"
         >
-          GABRIEL <span className="text-accent">NOMO.</span>
+          STEVE <span className="text-accent">FOTSEU</span>
         </Link>
 
         {/* Navigation Desktop - On n'affiche les liens que si mounted est true */}

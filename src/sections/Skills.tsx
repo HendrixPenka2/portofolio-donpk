@@ -17,32 +17,57 @@ const Skills = ({ dictionary }: { dictionary: typeof en }) => {
 
   // Ordre d'affichage — on filtre les catégories sans compétences
   const categories = [
-    { key: 'frontend',      data: skillsData.frontend },
     { key: 'backend',       data: skillsData.backend },
+    { key: 'frontend',      data: skillsData.frontend },
     { key: 'ai_data',       data: skillsData.ai_data },
     { key: 'databases',     data: skillsData.databases },
     { key: 'tools_methods', data: skillsData.tools_methods },
-  ].filter(cat => cat.data && cat.data.length > 0); // ← filtre les tableaux vides ou undefined
+  ].filter(cat => cat.data && cat.data.length > 0);
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-dark-background transition-colors duration-300">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-16 text-center text-light-text dark:text-dark-text tracking-tight">
-          {dictionary.sectionTitles.skills}
-        </h2>
+    <section id="skills" className="py-20 md:py-32 relative">
+      {/* Background decoration */}
+      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent -z-10" />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-10">
-          {categories.map((cat) => (
-            <div key={cat.key} className="flex flex-col">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-6 bg-accent rounded-full"></div>
-                <h3 className="text-sm font-black text-gray-900 dark:text-gray-100 uppercase tracking-[0.2em]">
+      <div className="container mx-auto px-6">
+        <div className="mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center text-light-text dark:text-dark-text">
+            {dictionary.sectionTitles.skills}
+          </h2>
+          <p className="text-center text-light-text/60 dark:text-dark-text/60 max-w-2xl mx-auto">
+            Technologies and tools I've mastered across multiple domains
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {categories.map((cat, catIndex) => (
+            <div 
+              key={cat.key} 
+              className="
+                p-6 rounded-xl
+                bg-light-secondary dark:bg-dark-secondary
+                border border-light-border dark:border-dark-border
+                transition-all duration-300 hover:border-accent hover:shadow-lg
+                animate-slide-up
+              "
+              style={{ animationDelay: `${catIndex * 0.1}s` }}
+            >
+              {/* Category Header */}
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-light-border dark:border-dark-border">
+                <div className="w-3 h-3 bg-accent rounded-full" />
+                <h3 className="text-sm font-bold text-light-text dark:text-dark-text uppercase tracking-widest">
                   {dictionary.skills[cat.key as keyof typeof dictionary.skills]}
                 </h3>
               </div>
+
+              {/* Skills Grid */}
               <div className="flex flex-wrap gap-2">
-                {cat.data.map((skill) => (
-                  <SkillTag key={skill.name} name={skill.name} />
+                {cat.data.map((skill, skillIndex) => (
+                  <SkillTag 
+                    key={skill.name} 
+                    name={skill.name} 
+                    index={skillIndex}
+                  />
                 ))}
               </div>
             </div>

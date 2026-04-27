@@ -1,43 +1,48 @@
-// src/dictionaries/en.ts — MBIAMY NGAMENI STEVEN LOIC
+// src/dictionaries/en.ts — FOTSEU STEVE ULRICH
 
 export const en = {
 
   common: {
-    topbar: "Version 2.0 — Updated 2026",
+    topbar: "Version 1.0 — 2026",
   },
 
   contact: {
-    invitation: "I'm currently looking for new opportunities. My inbox is always open — whether it's about a project, a question, or just saying hi, I'll get back to you.",
-    email: "mbiamysteven@gmail.com",
-    button: "Say Hello!",
+    invitation: "Interested in collaborating on AI projects or backend systems? I'm always open to discussing new opportunities. Feel free to reach out!",
+    email: "steveulrichfotseu@gmail.com",
+    button: "Contact Me",
   },
 
   about: {
-    paragraph1: "Completing my engineering degree at ENSPY, I specialize in building modern and performant web interfaces. My background in mathematics gave me the analytical rigor I apply every day in component design, frontend architecture, and team coordination.",
-    paragraph2: "Through professional projects like the IMA platform at ICORP, I learned to work in sync with backend teams to deliver complete applications. My approach: clean interfaces, maintainable code, and seamless coordination between team members.",
+    paragraph1: "I'm Steve Ulrich Fotseu, a Backend Developer and AI Specialist in my 5th year at ENSPY. With a Computer Science degree from the University of Dschang, I specialize in building robust backend architectures (Python, Spring Boot, Django) and applying AI technologies (NLP, CNN, Multi-Agent Systems, Language Models).",
+    paragraph2: "My background combines diverse experiences in cybersecurity, system administration, and web development. I'm passionate about solving complex problems through intelligent systems and creating scalable, secure backend solutions. My approach: clean code, architectural excellence, and leveraging AI to create innovative solutions.",
   },
 
   experience: {
-    'icorp-frontend': {
-      title: "Lead Frontend Developer — IMA Project",
-      company: "ICORP (Part-time)",
-      description: "Full development of the academic ERP interface using React.js / Next.js for 1,200+ active users. REST API integration (Laravel), state management, authentication and interactive dashboards design.",
+    'security-afriland': {
+      title: "Information Security Specialist",
+      company: "AfrilandFirstBank",
+      description: "Participated in information system security activities within the IT department of a leading bank. Conducted vulnerability analysis and system compliance control.",
     },
-    'alanya': {
-      title: "Fullstack Developer Intern",
-      company: "ALANYA",
-      description: "Development of a complete web application in a real professional context. Secure REST API design with Spring Boot, database connection, and dynamic interface development with React / Next.js.",
+    'ai-multilayer': {
+      title: "AI Developer — Multilayer Perceptron",
+      company: "ENSPY",
+      description: "Implementation and training of multilayer perceptron neural networks in advanced AI practical courses.",
     },
-    'decatechs': {
+    'admin-bandesoft': {
+      title: "System Administrator",
+      company: "Bandesoft",
+      description: "Administration and maintenance of enterprise information systems. User management, server supervision, and service availability maintenance.",
+    },
+    'intern-uni2grow': {
       title: "Web Developer Intern",
-      company: "Decatechs",
-      description: "Frontend interface integration for a school management ERP. Collaboration with backend and design teams, compliance with functional constraints and code quality standards.",
+      company: "Uni2grow Cameroun",
+      description: "Development of a complete web application including design and frontend/backend integration.",
     },
   },
 
   metadata: {
-    title: "Steven Mbiamy | Fullstack Developer",
-    description: "Portfolio of Steven Mbiamy, fullstack developer specialized in React.js, Next.js and Spring Boot.",
+    title: "Steve Ulrich Fotseu | Backend & AI Developer",
+    description: "Portfolio of Steve Ulrich Fotseu, Backend Developer and AI Specialist in Python, Spring Boot, Django, and NLP.",
   },
 
   nav: {
@@ -49,17 +54,17 @@ export const en = {
   },
 
   hero: {
-    title: "MBIAMY NGAMENI STEVEN LOIC",
-    subtitle_1: "Fullstack Developer | React.js · Next.js · Spring Boot",
-    tagline: "I build modern web interfaces and robust APIs, from React components to Spring Boot endpoints. My strength: seamless continuity between frontend and backend to deliver reliable applications.",
+    title: "STEVE ULRICH FOTSEU",
+    subtitle_1: "Backend & AI Developer | Python · Spring Boot · Django · NLP",
+    tagline: "I build robust backend systems and intelligent AI solutions. From REST APIs to neural networks, I create scalable architectures and leverage machine learning to solve complex challenges.",
     download_cv: "Download CV",
-    project_link: "View my projects",
+    project_link: "View my work",
   },
 
   sectionTitles: {
     about: "About Me",
     skills: "Technical Skills",
-    projects: "Projects",
+    projects: "Projects & Research",
     leadership: "Leadership & Engagement",
     education: "Education",
     certifications: "Certifications",
@@ -70,98 +75,90 @@ export const en = {
   skills: {
     backend: "Back-End",
     frontend: "Front-End",
-    ai_data: "AI & Data",
+    ai_data: "AI & Machine Learning",
     databases: "Databases",
-    tools_methods: "Tools & Methods",
-  },
-
-  leadership: {
-    'club-gi': {
-      role: "Member — Computer Engineering Club",
-      organization: "ENSPY",
-      descriptionPoints: [
-        "Participation in collective projects and technical workshops organized by the club.",
-        "Contribution to hackathons and skill-building sessions focused on web technologies.",
-      ],
-    },
+    tools_methods: "Tools & Systems",
   },
 
   education: {
-    'engineering-degree': {
+    'engineering-enspy': {
       degree: "Engineering Degree in Computer Science",
       institution: "National Advanced School of Engineering of Yaoundé (ENSPY)",
-      details: "Specializing in Software Engineering.",
-      status: "In progress — 5th year",
+      details: "Specialization in AI & Software Systems — 5th year",
+      status: "In progress",
     },
-    'bachelor-maths': {
-      degree: "Bachelor's Degree in Mathematics",
-      institution: "University of Yaoundé I",
+    'bachelor-dschang': {
+      degree: "Bachelor's Degree in Computer Science",
+      institution: "University of Dschang",
       details: "",
       status: "Graduated in 2023",
+    },
+    'baccalaureate': {
+      degree: "Baccalauréate",
+      institution: "Lycée Bilingue d'Ékounou",
+      details: "",
+      status: "2019",
     },
   },
 
   certifications: {
-    'java-epfl': {
-      title: "Introduction to Object-Oriented Programming (in Java)",
-      institution: "École Polytechnique Fédérale de Lausanne",
-    },
-    'web-dev-ucdavis': {
-      title: "Introduction to Web Development",
-      institution: "University of California, Davis",
-    },
-    'api-rest-oc': {
-      title: "REST APIs for Web Projects",
-      institution: "OpenClassrooms",
+    'java-programming': {
+      title: "Java Programming",
+      institution: "EPFL",
     },
   },
 
   projects: {
-    'ima-frontend': {
-      title: "ERP Interface — IMA Platform",
-      shortDescription: "Lead Frontend of the academic ERP interface for 1,200+ users.",
-      problem: "No unified interface for administrative and financial operations at a competitive exam prep center.",
-      role: "Lead Frontend Developer (Part-time, ICORP) — direct coordination with the backend lead.",
-      solution: "Complete React.js / Next.js interface: registrations, payments, role-based dashboards, access management.",
+    'multi-agent-system': {
+      title: "Multi-Agent System Simulation",
+      shortDescription: "Modeling and implementation of an MAS for socio-technical environment interactions.",
+      problem: "Simulate complex interactions in socio-technical systems.",
+      role: "AI Researcher (Academic Project)",
+      solution: "Complete MAS implementation with knowledge representation and NLP integration.",
       features: [
-        "Authentication and session management",
-        "Role-based interactive dashboards (admin, student)",
-        "Laravel REST API consumption",
-        "Reusable components and smooth navigation",
+        "Multi-agent modeling",
+        "Knowledge representation",
+        "Natural Language Processing",
+        "Python-based architecture",
       ],
-      architecture: "Next.js (App Router) + TypeScript. Laravel REST API consumption. Client-side state management.",
-      challenges: "Synchronizing client state with backend data in real time for registrations and payments.",
-      results: "Interface delivered and operational, used daily by over 1,200 active users.",
-      perspectives: "Adding real-time notifications and exportable reports.",
+      architecture: "Python with multi-agent framework, NLP libraries, and knowledge graphs.",
+      challenges: "Coordinating agent communications and knowledge sharing in complex environments.",
+      results: "Functional MAS demonstrating advanced AI concepts and multi-agent coordination.",
+      perspectives: "Scaling to larger environments and real-world applications.",
     },
-    'fullstack-app': {
-      title: "Fullstack Web Application",
-      shortDescription: "Complete full-stack app: Spring Boot REST API + Next.js interface.",
-      problem: "Master end-to-end integration between a robust Java backend and a modern frontend.",
-      role: "Sole designer and developer (personal project).",
-      solution: "Web platform with a Spring Boot backend exposing secured REST APIs, consumed by a Next.js interface.",
+    'cnn-classification': {
+      title: "CNN-Based Image Classification",
+      shortDescription: "Implementation of CNN model for image classification in academic research.",
+      problem: "Develop an efficient image classification system for computer vision tasks.",
+      role: "ML Developer (Academic Project)",
+      solution: "CNN model implementation with proper training pipeline and evaluation metrics.",
       features: [
-        "Documented REST API (Spring Boot / Java)",
-        "Dynamic React / Next.js interface",
-        "PostgreSQL database",
-        "JWT Authentication",
+        "Convolutional Neural Networks",
+        "Image preprocessing",
+        "Model training and evaluation",
+        "Performance metrics analysis",
       ],
-      architecture: "Spring Boot (backend) + Next.js (frontend) + PostgreSQL. Decoupled via REST API.",
-      challenges: "Cross-layer error handling and data consistency between frontend and backend.",
-      results: "Working project demonstrating mastery of the complete fullstack cycle.",
-      perspectives: "Adding automated tests and Docker deployment.",
+      architecture: "Python-based CNN using deep learning frameworks.",
+      challenges: "Optimizing model architecture for accuracy and computational efficiency.",
+      results: "Working CNN model achieving strong classification accuracy on test datasets.",
+      perspectives: "Implementing advanced architectures like ResNet or Vision Transformers.",
     },
-    'data-dashboard': {
-      title: "Data Visualization Dashboard",
-      shortDescription: "Visualization interface with interactive charts and complex state management.",
-      problem: "Presenting structured data in a readable and interactive way.",
-      solution: "React.js dashboard with dynamic charts and REST API consumption.",
+    'web-app-uni2grow': {
+      title: "Full Web Application",
+      shortDescription: "Complete web application with frontend and backend integration.",
+      problem: "Build a complete web platform with integrated frontend and backend.",
+      role: "Full-Stack Developer (Internship)",
+      solution: "Full-stack web application with proper separation of concerns.",
       features: [
-        "Interactive charts (Chart.js)",
-        "Complex state management",
-        "Dynamic filters",
-        "REST API consumption",
+        "Frontend interface",
+        "Backend API",
+        "Database integration",
+        "User authentication",
       ],
+      architecture: "Full-stack web architecture with frontend, backend, and database layers.",
+      challenges: "Coordinating frontend and backend development for seamless integration.",
+      results: "Functional web application delivered and deployed.",
+      perspectives: "Adding advanced features and optimization.",
     },
   },
 };

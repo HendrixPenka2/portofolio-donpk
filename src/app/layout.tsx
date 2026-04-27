@@ -1,4 +1,4 @@
-// src/app/layout.tsx — STEVEN MBIAMY
+// src/app/layout.tsx — FOTSEU STEVE ULRICH
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import "@/styles/global.css";
@@ -21,28 +21,30 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Steven Mbiamy | Développeur Fullstack | React.js · Next.js · Spring Boot",
-  description: "Portfolio de Steven Mbiamy, développeur fullstack spécialisé en React.js, Next.js et Spring Boot. Intégration API, interfaces performantes, coordination frontend/backend.",
+  title: "Steve Ulrich Fotseu | Backend & AI Developer | Python · Spring Boot · Django · NLP",
+  description: "Portfolio de Steve Ulrich Fotseu, Développeur Backend et Spécialiste IA. Python, Spring Boot, Django, NLP, Systèmes Multi-Agents, CNN, Sécurité Informatique.",
   keywords: [
-    "Développeur Fullstack",
-    "Steven Mbiamy",
-    "React.js",
-    "Next.js",
+    "Backend Developer",
+    "AI Developer",
+    "Steve Ulrich",
+    "Python",
     "Spring Boot",
-    "ENSPY",
-    "Cameroun",
-    "REST API",
-    "TypeScript",
     "Django",
+    "NLP",
+    "Machine Learning",
+    "ENSPY",
+    "Cameroon",
+    "Neural Networks",
+    "REST API",
   ],
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: "Steven Mbiamy | Développeur Fullstack",
-    description: "Interfaces web modernes et APIs robustes — React.js, Next.js, Spring Boot.",
-    siteName: "Portfolio Steven Mbiamy",
+    title: "Steve Ulrich Fotseu | Backend & AI Developer",
+    description: "Systèmes backend robustes et solutions IA intelligentes — Python, Spring Boot, NLP, CNN.",
+    siteName: "Portfolio Steve Ulrich Fotseu",
     locale: "fr_FR",
     type: "website",
   },

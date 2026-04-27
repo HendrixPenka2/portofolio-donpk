@@ -43,14 +43,22 @@ const Projects = ({ dictionary }: { dictionary: typeof en }) => {
     : { all: 'All', professional: 'Professional', personal: 'Personal', academic: 'Academic', freelance: 'Freelance' };
 
   return (
-    <section id="projects" className="py-20 bg-white dark:bg-dark-background">
+    <section id="projects" className="py-20 md:py-32 relative">
+      {/* Background decoration */}
+      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent -z-10" />
+
       <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-center text-light-text dark:text-dark-text tracking-tight">
-          {dictionary.sectionTitles.projects}
-        </h2>
+        <div className="mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center text-light-text dark:text-dark-text">
+            {dictionary.sectionTitles.projects}
+          </h2>
+          <p className="text-center text-light-text/60 dark:text-dark-text/60">
+            Academic research and professional projects combining backend systems and AI
+          </p>
+        </div>
 
         {/* Filtres */}
-        <div className="flex justify-center flex-wrap gap-3 mb-12">
+        <div className="flex justify-center flex-wrap gap-3 mb-12 animate-fade-in" style={{ animationDelay: '0.1s' }}>
           {categories.map(cat => (
             <button
               key={cat}
@@ -58,7 +66,7 @@ const Projects = ({ dictionary }: { dictionary: typeof en }) => {
               className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
                 activeFilter === cat 
                 ? 'bg-accent text-white shadow-lg shadow-accent/20' 
-                : 'bg-gray-100 dark:bg-white/5 text-gray-500 hover:bg-gray-200 dark:hover:bg-white/10'
+                : 'bg-light-secondary dark:bg-dark-secondary border border-light-border dark:border-dark-border text-light-text/60 hover:border-accent'
               }`}
             >
               {categoryTranslations[cat]}
@@ -68,51 +76,78 @@ const Projects = ({ dictionary }: { dictionary: typeof en }) => {
 
         {/* Grille */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, index) => {
             const detail = dictionary.projects[project.id as keyof typeof dictionary.projects] as ProjectDetail;
             
             return (
               <div 
-                key={project.id} 
-                className={`group relative bg-light-secondary dark:bg-dark-secondary rounded-xl overflow-hidden border-2 transition-all duration-300 ${
-                  project.isFeatured ? 'border-accent/30 shadow-xl' : 'border-transparent shadow-sm'
-                }`}
+                key={project.id}
+                className={`
+                  group relative bg-light-secondary dark:bg-dark-secondary 
+                  rounded-xl overflow-hidden border border-light-border dark:border-dark-border
+                  transition-all duration-300 hover:border-accent hover:shadow-lg
+                  animate-slide-up
+                  ${project.isFeatured ? 'md:col-span-2 lg:col-span-1' : ''}
+                `}
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {/* Badge Featured */}
                 {project.isFeatured && (
-                  <div className="absolute top-4 left-4 z-10 bg-accent text-white text-[10px] font-black uppercase px-2 py-1 rounded shadow-lg">
-                    Top Project
+                  <div className="absolute top-4 left-4 z-10 bg-accent text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-lg">
+                    Featured
                   </div>
                 )}
 
-                {/* Image */}
-                <div className="relative h-52 w-full overflow-hidden">
-                   <Image 
-                      src={project.mainImageUrl} 
-                      alt={detail?.title || "Project"} 
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <button 
-                        onClick={() => setSelectedProject(project)}
-                        className="bg-white text-black px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform"
-                      >
-                        {locale === 'fr' ? 'Détails Techniques' : 'Technical Details'}
-                      </button>
-                   </div>
+                {/* Image avec overlay gradient */}
+                <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-accent/20 to-accent/5">
+                   {project.mainImageUrl && (
+                     <Image 
+                        src={project.mainImageUrl} 
+                        alt={detail?.title || "Project"} 
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                        onError={() => {}}
+                      />
+                   )}
+                   <div className="absolute inset-0 bg-gradient-to-t from-dark-background via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                   
+                   {/* Button overlay */}
+                   <button 
+                     onClick={() => setSelectedProject(project)}
+                     className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                   >
+                     <span className="px-6 py-2 bg-accent text-white rounded-full font-bold text-sm shadow-lg">
+                       {locale === 'fr' ? 'Voir détails' : 'View Details'}
+                     </span>
+                   </button>
                 </div>
 
+                {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2 text-light-text dark:text-dark-text">{detail?.title}</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">{detail?.shortDescription}</p>
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-xs font-mono text-accent font-semibold uppercase tracking-widest">{project.period}</span>
+                  </div>
+                  
+                  <h3 className="text-lg font-bold mb-2 text-light-text dark:text-dark-text group-hover:text-accent transition-colors">
+                    {detail?.title}
+                  </h3>
+                  
+                  <p className="text-sm text-light-text/60 dark:text-dark-text/60 line-clamp-2 mb-4">
+                    {detail?.shortDescription}
+                  </p>
+                  
+                  {/* Technologies */}
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 3).map(tech => (
-                      <span key={tech} className="text-[10px] font-mono bg-gray-100 dark:bg-white/5 px-2 py-1 rounded text-gray-600 dark:text-gray-400">
+                    {project.technologies.slice(0, 2).map(tech => (
+                      <span key={tech} className="text-[10px] font-semibold bg-accent/20 text-accent px-2.5 py-1 rounded-full">
                         {tech}
                       </span>
                     ))}
-                    {project.technologies.length > 3 && <span className="text-[10px] font-mono text-gray-400">+{project.technologies.length - 3}</span>}
+                    {project.technologies.length > 2 && (
+                      <span className="text-[10px] font-semibold text-light-text/60 dark:text-dark-text/60 px-2.5 py-1">
+                        +{project.technologies.length - 2}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

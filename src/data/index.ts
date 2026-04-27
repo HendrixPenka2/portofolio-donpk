@@ -1,4 +1,4 @@
-// src/data/index.ts — MBIAMY NGAMENI STEVEN LOIC
+// src/data/index.ts — FOTSEU STEVE ULRICH
 import { SkillsData, Project, Certification, Education, Leadership, Experience } from "@/types";
 
 // ============================================
@@ -6,18 +6,19 @@ import { SkillsData, Project, Certification, Education, Leadership, Experience }
 // ============================================
 
 const backendSkills = [
-  { name: "Spring Boot (Java)" },
-  { name: "Django (Python)" },
-  { name: "NestJS" },
+  { name: "Python" },
+  { name: "Spring Boot" },
+  { name: "Django" },
   { name: "Node.js" },
+  { name: "Java" },
+  { name: "C" },
 ];
 
 const frontendSkills = [
   { name: "React.js" },
-  { name: "Next.js" },
-  { name: "TypeScript" },
+  { name: "HTML5" },
+  { name: "CSS3" },
   { name: "JavaScript" },
-  { name: "Flutter" },
 ];
 
 const databaseSkills = [
@@ -25,26 +26,29 @@ const databaseSkills = [
   { name: "MySQL" },
 ];
 
-const toolsAndMethodsSkills = [
-  { name: "Git / GitHub" },
-  { name: "Docker" },
-  { name: "Postman" },
-  { name: "Figma" },
-  { name: "API REST" },
-  { name: "UML" },
-  { name: "Agile/Scrum" },
-  { name: "Jira" },
+const aiDataSkills = [
+  { name: "NLP & Modèles de Langage" },
+  { name: "Systèmes Multi-Agents" },
+  { name: "CNN (Réseaux Convolutifs)" },
+  { name: "Perceptron Multicouche" },
+  { name: "Représentation des connaissances" },
 ];
 
-// Pas de spécialité IA pour Steven — tableau vide pour éviter l'erreur .map()
-const aiDataSkills: { name: string }[] = [];
+const toolsAndMethodsSkills = [
+  { name: "Git" },
+  { name: "UML" },
+  { name: "Administration Système" },
+  { name: "Sécurité Informatique" },
+  { name: "Réseau" },
+  { name: "Conception SI" },
+];
 
 export const skillsData: SkillsData = {
   backend: backendSkills,
   frontend: frontendSkills,
   databases: databaseSkills,
-  tools_methods: toolsAndMethodsSkills,
   ai_data: aiDataSkills,
+  tools_methods: toolsAndMethodsSkills,
 };
 
 // ============================================
@@ -53,32 +57,32 @@ export const skillsData: SkillsData = {
 
 export const projectsData: Project[] = [
   {
-    id: "ima-frontend",
-    category: "professional",
+    id: "multi-agent-system",
+    category: "academic",
     period: "2025",
-    mainImageUrl: "/images/projects/ima.png",
-    technologies: ["React.js", "Next.js", "TypeScript", "REST API", "Laravel"],
+    mainImageUrl: "/images/projects/multi-agent.png",
+    technologies: ["Python", "NLP", "Systèmes Multi-Agents", "Représentation des connaissances"],
     repoUrl: undefined,
     isFeatured: true,
     isActive: true,
   },
   {
-    id: "fullstack-app",
-    category: "personal",
-    period: "2025",
-    mainImageUrl: "/images/projects/fullstack-app.png",
-    technologies: ["Spring Boot", "Java", "React.js", "Next.js", "PostgreSQL"],
-    repoUrl: "https://github.com/MBIAMY",
+    id: "cnn-classification",
+    category: "academic",
+    period: "2023",
+    mainImageUrl: "/images/projects/cnn-project.png",
+    technologies: ["Python", "CNN", "Classification d'images", "TensorFlow"],
+    repoUrl: undefined,
     isFeatured: true,
     isActive: true,
   },
   {
-    id: "data-dashboard",
-    category: "personal",
-    period: "2024",
-    mainImageUrl: "/images/projects/dashboard.png",
-    technologies: ["React.js", "JavaScript", "Chart.js", "REST API"],
-    repoUrl: "https://github.com/MBIAMY",
+    id: "web-app-uni2grow",
+    category: "professional",
+    period: "2022",
+    mainImageUrl: "/images/projects/uni2grow.png",
+    technologies: ["Frontend", "Backend", "Web"],
+    repoUrl: undefined,
     isFeatured: false,
     isActive: true,
   },
@@ -90,19 +94,9 @@ export const projectsData: Project[] = [
 
 export const certificationsData: Certification[] = [
   {
-    id: "java-epfl",
-    imageUrl: "/images/certifs/java-epfl.png",
-    pdfUrl: "/certifs/java-programming-certification.pdf",
-  },
-  {
-    id: "web-dev-ucdavis",
-    imageUrl: "/images/certifs/web-dev-ucdavis.png",
-    pdfUrl: "/certifs/web-development-certification.pdf",
-  },
-  {
-    id: "api-rest-oc",
-    imageUrl: "/images/certifs/api-rest-oc.png",
-    pdfUrl: "/certifs/api-rest-certification.pdf",
+    id: "java-programming",
+    imageUrl: "", // Disponible mais pas visible
+    pdfUrl: "", // Disponible mais pas accessible
   },
 ];
 
@@ -112,14 +106,19 @@ export const certificationsData: Certification[] = [
 
 export const educationData: Education[] = [
   {
-    id: "engineering-degree",
-    startDate: "2021",
+    id: "engineering-enspy",
+    startDate: "2023",
     endDate: "current",
   },
   {
-    id: "bachelor-maths",
-    startDate: "2020",
+    id: "bachelor-dschang",
+    startDate: "2022",
     endDate: "2023",
+  },
+  {
+    id: "baccalaureate",
+    startDate: "2019",
+    endDate: "2019",
   },
 ];
 
@@ -127,20 +126,13 @@ export const educationData: Education[] = [
 //             LEADERSHIP
 // ============================================
 
-export const leadershipData: Leadership[] = [
-  {
-    id: "club-gi",
-    startDate: "2021",
-    endDate: "2025",
-  },
-];
-
 // ============================================
 //             EXPÉRIENCES
 // ============================================
 
 export const experienceData: Experience[] = [
-  { id: "icorp-frontend", period: "Jan. 2025 – Déc. 2025" },
-  { id: "alanya",         period: "Juil. 2025 – Sept. 2025" },
-  { id: "decatechs",      period: "Juil. 2024 – Sept. 2024" },
+  { id: "security-afriland", period: "Juil. – Sept. 2025" },
+  { id: "ai-multilayer", period: "Oct. – Déc. 2025" },
+  { id: "admin-bandesoft", period: "Juin – Août 2024" },
+  { id: "intern-uni2grow", period: "Juil. – Sept. 2022" },
 ];  

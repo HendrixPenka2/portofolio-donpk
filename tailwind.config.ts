@@ -1,5 +1,5 @@
-// tailwind.config.ts — STEVEN MBIAMY
-// Palette : Cyan/Sky Blue — distinct de Gabriel (orange) et Penka (violet)
+// tailwind.config.ts — FOTSEU STEVE ULRICH
+// Palette : Emerald/Teal — Design unique et moderne
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -14,25 +14,45 @@ const config: Config = {
     extend: {
       colors: {
         dark: {
-          background: '#0d1520',
-          secondary: '#162030',
-          border: '#1e3448',
-          text: '#f1f5f9',
+          background: '#0a1428',
+          secondary: '#131d2e',
+          border: '#1a2d42',
+          text: '#e8f4f8',
         },
         light: {
-          background: '#f0f7ff',
+          background: '#f0fdf9',
           secondary: '#ffffff',
-          border: '#cce0f5',
-          text: '#0d1520',
+          border: '#c2e9e0',
+          text: '#0a1428',
         },
         accent: {
-          DEFAULT: '#0ea5e9',   // Sky-500 — cyan vif
-          light: '#0284c7',     // Sky-600 — cyan foncé pour hover
+          DEFAULT: '#10b981',   // Emerald-500 — vert vif
+          light: '#059669',     // Emerald-600 — vert foncé pour hover
+          dark: '#047857',      // Emerald-700 — pour accent fort
         },
       },
       fontFamily: {
         sans: ['var(--font-sora)', 'sans-serif'],
         mono: ['var(--font-source-code-pro)', 'monospace'],
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.6s ease-out',
+        'slide-up': 'slideUp 0.6s ease-out',
+        'gradient-shift': 'gradientShift 6s ease infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        gradientShift: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
       },
     },
   },
