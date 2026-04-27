@@ -1,43 +1,48 @@
-// src/dictionaries/en.ts — MBIAMY NGAMENI STEVEN LOIC
+// src/dictionaries/en.ts — STEVE ULRICH (Backend Developer & AI Specialist)
 
 export const en = {
 
   common: {
-    topbar: "Version 2.0 — Updated 2026",
+    topbar: "Professional Portfolio — 2026",
   },
 
   contact: {
-    invitation: "I'm currently looking for new opportunities. My inbox is always open — whether it's about a project, a question, or just saying hi, I'll get back to you.",
-    email: "mbiamysteven@gmail.com",
-    button: "Say Hello!",
+    invitation: "Passionate about AI and robust backend systems, I'm open to opportunities in backend development, machine learning, and system architecture. Feel free to reach out to discuss projects or collaborations.",
+    email: "steve.ulrich@email.com",
+    button: "Get in Touch",
   },
 
   about: {
-    paragraph1: "Completing my engineering degree at ENSPY, I specialize in building modern and performant web interfaces. My background in mathematics gave me the analytical rigor I apply every day in component design, frontend architecture, and team coordination.",
-    paragraph2: "Through professional projects like the IMA platform at ICORP, I learned to work in sync with backend teams to deliver complete applications. My approach: clean interfaces, maintainable code, and seamless coordination between team members.",
+    paragraph1: "I'm a backend developer passionate about artificial intelligence and distributed systems. In my 5th year of Computer Science Engineering at ENSPY, I master Python, Java, and cloud technologies. My expertise spans microservices architecture, Machine Learning, and multi-agent systems.",
+    paragraph2: "With 2 years of experience in the banking sector and advanced AI projects, I've developed the rigor needed to design performant and secure systems. My approach: robust code, scalable architecture, and technological innovation.",
   },
 
   experience: {
-    'icorp-frontend': {
-      title: "Lead Frontend Developer — IMA Project",
-      company: "ICORP (Part-time)",
-      description: "Full development of the academic ERP interface using React.js / Next.js for 1,200+ active users. REST API integration (Laravel), state management, authentication and interactive dashboards design.",
+    'afriland': {
+      title: "Backend Developer & Security Specialist",
+      company: "AfrilandFirstBank",
+      description: "Development and maintenance of secure banking APIs. Implementation of 2FA authentication systems, regulatory compliance (AML/KYC), and performance optimization. Microservices architecture on Kubernetes.",
     },
-    'alanya': {
-      title: "Fullstack Developer Intern",
-      company: "ALANYA",
-      description: "Development of a complete web application in a real professional context. Secure REST API design with Spring Boot, database connection, and dynamic interface development with React / Next.js.",
+    'enspy-projects': {
+      title: "AI & Machine Learning Developer",
+      company: "ENSPY",
+      description: "Development of advanced AI projects: convolutional neural networks (CNN) for medical image classification (95% accuracy), NLP systems for sentiment analysis, and multi-agent systems for resource optimization.",
     },
-    'decatechs': {
-      title: "Web Developer Intern",
-      company: "Decatechs",
-      description: "Frontend interface integration for a school management ERP. Collaboration with backend and design teams, compliance with functional constraints and code quality standards.",
+    'bandesoft': {
+      title: "System Administrator & Backend Developer",
+      company: "Bandesoft Solutions",
+      description: "Linux server administration and cloud infrastructure maintenance. Service migration to Kubernetes, CI/CD pipeline automation, and system security and performance optimization.",
+    },
+    'uni2grow': {
+      title: "Full Stack Developer",
+      company: "Uni2grow",
+      description: "Development of a SaaS educational platform for 500+ users. Node.js backend, React frontend with Next.js, payment system integration, and real-time notifications.",
     },
   },
 
   metadata: {
-    title: "Steven Mbiamy | Fullstack Developer",
-    description: "Portfolio of Steven Mbiamy, fullstack developer specialized in React.js, Next.js and Spring Boot.",
+    title: "Steve Ulrich | Backend Developer & AI Specialist",
+    description: "Portfolio of Steve Ulrich, backend developer specialized in AI and distributed systems.",
   },
 
   nav: {
@@ -49,10 +54,10 @@ export const en = {
   },
 
   hero: {
-    title: "MBIAMY NGAMENI STEVEN LOIC",
-    subtitle_1: "Fullstack Developer | React.js · Next.js · Spring Boot",
-    tagline: "I build modern web interfaces and robust APIs, from React components to Spring Boot endpoints. My strength: seamless continuity between frontend and backend to deliver reliable applications.",
-    download_cv: "Download CV",
+    title: "STEVE ULRICH",
+    subtitle_1: "Backend Developer | AI Specialist | Yaoundé, Cameroon",
+    tagline: "Architect of robust backend systems and AI specialist. I design scalable, secure, and innovative solutions to solve complex problems.",
+    download_cv: "Download my CV",
     project_link: "View my projects",
   },
 
@@ -68,100 +73,135 @@ export const en = {
   },
 
   skills: {
-    backend: "Back-End",
-    frontend: "Front-End",
-    ai_data: "AI & Data",
+    backend: "Backend",
+    frontend: "Frontend",
+    ai_data: "AI & ML",
     databases: "Databases",
-    tools_methods: "Tools & Methods",
+    tools_methods: "Tools & DevOps",
   },
 
   leadership: {
     'club-gi': {
-      role: "Member — Computer Engineering Club",
+      role: "Active Member — Computer Engineering Club",
       organization: "ENSPY",
       descriptionPoints: [
         "Participation in collective projects and technical workshops organized by the club.",
-        "Contribution to hackathons and skill-building sessions focused on web technologies.",
+        "Contribution to hackathons and skill-building sessions on AI and architecture.",
       ],
     },
   },
 
   education: {
-    'engineering-degree': {
-      degree: "Engineering Degree in Computer Science",
+    'enspy-engineering': {
+      degree: "Computer Science Engineering Degree",
       institution: "National Advanced School of Engineering of Yaoundé (ENSPY)",
-      details: "Specializing in Software Engineering.",
-      status: "In progress — 5th year",
+      details: "Specialization: Backend Development and Machine Learning.",
+      status: "5th year — 2025",
     },
-    'bachelor-maths': {
-      degree: "Bachelor's Degree in Mathematics",
-      institution: "University of Yaoundé I",
-      details: "",
-      status: "Graduated in 2023",
+    'dschang-bachelor': {
+      degree: "Bachelor's Degree in Applied Mathematics",
+      institution: "University of Dschang",
+      details: "Strong foundations in mathematics, statistics, and programming.",
+      status: "Graduated in 2020",
     },
   },
 
   certifications: {
     'java-epfl': {
-      title: "Introduction to Object-Oriented Programming (in Java)",
-      institution: "École Polytechnique Fédérale de Lausanne",
+      title: "Java Programming",
+      institution: "EPFL (École Polytechnique Fédérale de Lausanne)",
     },
-    'web-dev-ucdavis': {
-      title: "Introduction to Web Development",
-      institution: "University of California, Davis",
-    },
-    'api-rest-oc': {
-      title: "REST APIs for Web Projects",
-      institution: "OpenClassrooms",
+    'ml-deeplearning': {
+      title: "Machine Learning & Deep Learning",
+      institution: "Coursera - DeepLearning.AI",
     },
   },
 
   projects: {
-    'ima-frontend': {
-      title: "ERP Interface — IMA Platform",
-      shortDescription: "Lead Frontend of the academic ERP interface for 1,200+ users.",
-      problem: "No unified interface for administrative and financial operations at a competitive exam prep center.",
-      role: "Lead Frontend Developer (Part-time, ICORP) — direct coordination with the backend lead.",
-      solution: "Complete React.js / Next.js interface: registrations, payments, role-based dashboards, access management.",
+    'multi-agent-system': {
+      title: "Multi-Agent System for Optimization",
+      shortDescription: "Distributed architecture of intelligent agents to solve complex optimization problems.",
+      problem: "Need for scalable solutions to combinatorial optimization problems.",
+      role: "Lead Backend Developer",
+      solution: "Multi-agent system with FIPA protocol, centralized coordination, and asynchronous communication.",
       features: [
-        "Authentication and session management",
-        "Role-based interactive dashboards (admin, student)",
-        "Laravel REST API consumption",
-        "Reusable components and smooth navigation",
+        "Modular architecture with autonomous agents",
+        "FIPA protocol for inter-agent communication",
+        "Centralized coordination and distributed resolution",
+        "Real-time logging and monitoring",
       ],
-      architecture: "Next.js (App Router) + TypeScript. Laravel REST API consumption. Client-side state management.",
-      challenges: "Synchronizing client state with backend data in real time for registrations and payments.",
-      results: "Interface delivered and operational, used daily by over 1,200 active users.",
-      perspectives: "Adding real-time notifications and exportable reports.",
+      architecture: "Python + NLP for agent negotiation, Flask for API, PostgreSQL for persistence.",
+      challenges: "Ensure solution convergence and manage asynchronous communication efficiently.",
+      results: "3x faster resolution than classical methods, scalability up to 100+ agents.",
+      perspectives: "Production deployment with Kubernetes orchestration.",
     },
-    'fullstack-app': {
-      title: "Fullstack Web Application",
-      shortDescription: "Complete full-stack app: Spring Boot REST API + Next.js interface.",
-      problem: "Master end-to-end integration between a robust Java backend and a modern frontend.",
-      role: "Sole designer and developer (personal project).",
-      solution: "Web platform with a Spring Boot backend exposing secured REST APIs, consumed by a Next.js interface.",
+    'cnn-image-classification': {
+      title: "CNN - Medical Image Classification",
+      shortDescription: "Convolutional neural network to classify medical pathologies with high accuracy.",
+      problem: "Automate medical image classification with high precision level.",
+      role: "ML Engineer",
+      solution: "CNN with transfer learning (MobileNetV2), fine-tuning, and data augmentation.",
       features: [
-        "Documented REST API (Spring Boot / Java)",
-        "Dynamic React / Next.js interface",
-        "PostgreSQL database",
-        "JWT Authentication",
+        "95.2% accuracy on test dataset",
+        "ROC-AUC: 0.98",
+        "Deployment via TensorFlow Lite",
+        "Interactive testing interface",
       ],
-      architecture: "Spring Boot (backend) + Next.js (frontend) + PostgreSQL. Decoupled via REST API.",
-      challenges: "Cross-layer error handling and data consistency between frontend and backend.",
-      results: "Working project demonstrating mastery of the complete fullstack cycle.",
-      perspectives: "Adding automated tests and Docker deployment.",
+      architecture: "TensorFlow + OpenCV for preprocessing, scikit-learn for evaluation.",
+      challenges: "Balance dataset, prevent overfitting, optimize for fast inference.",
+      results: "Production-ready model, deployed on mobile.",
+      perspectives: "Integration with medical imaging systems.",
     },
-    'data-dashboard': {
-      title: "Data Visualization Dashboard",
-      shortDescription: "Visualization interface with interactive charts and complex state management.",
-      problem: "Presenting structured data in a readable and interactive way.",
-      solution: "React.js dashboard with dynamic charts and REST API consumption.",
+    'banking-backend': {
+      title: "Banking Microservices System",
+      shortDescription: "Microservices architecture to process millions of secure banking transactions.",
+      problem: "Handle high-volume transactions with ACID guarantees and regulatory compliance.",
+      role: "Senior Backend Developer",
+      solution: "Decoupled microservices, saga pattern for distributed transactions, event sourcing.",
       features: [
-        "Interactive charts (Chart.js)",
-        "Complex state management",
-        "Dynamic filters",
-        "REST API consumption",
+        "99.99% uptime",
+        "Sub-200ms latency",
+        "Millions of transactions per day",
+        "PCI-DSS compliance",
       ],
+      architecture: "Java Spring Boot, PostgreSQL, Kubernetes, Redis, gRPC.",
+      challenges: "Ensure distributed consistency and sensitive data security.",
+      results: "Production system handling 5M+ daily transactions.",
+      perspectives: "Migration to Event Streaming with Kafka.",
+    },
+    'nlp-text-analyzer': {
+      title: "Multi-Task NLP Analyzer",
+      shortDescription: "Suite of NLP tools for comprehensive French text analysis.",
+      problem: "Process and analyze French texts with high accuracy.",
+      role: "Full Stack Developer",
+      solution: "NLP pipeline with fine-tuned transformers, caching, and inference optimization.",
+      features: [
+        "Sentiment analysis (88% accuracy)",
+        "Named Entity Recognition (NER)",
+        "Automatic summarization",
+        "Interactive React interface",
+      ],
+      architecture: "Python spaCy + NLTK + Flask, React frontend, PostgreSQL.",
+      challenges: "Optimize inference latency for real-time processing.",
+      results: "Automatic processing of 10K+ documents monthly.",
+      perspectives: "Integration with CRM and analytics systems.",
+    },
+    'web-admin-dashboard': {
+      title: "Real-Time Admin Dashboard",
+      shortDescription: "Administration dashboard with real-time data and interactive charts.",
+      problem: "Display real-time data for 1000+ simultaneous users.",
+      role: "Full Stack Developer",
+      solution: "WebSocket for real-time updates, virtualization, and intelligent caching.",
+      features: [
+        "Lighthouse: 92/100",
+        "Real-time updates via WebSocket",
+        "Responsive design",
+        "Report export",
+      ],
+      architecture: "Next.js + TypeScript + WebSocket, Node.js backend, PostgreSQL.",
+      challenges: "Manage WebSocket connections at scale.",
+      results: "Operational dashboard handling 1000+ simultaneous connections.",
+      perspectives: "GraphQL implementation to reduce payload.",
     },
   },
 };

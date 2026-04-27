@@ -1,4 +1,4 @@
-// src/data/index.ts — MBIAMY NGAMENI STEVEN LOIC
+// src/data/index.ts — STEVE ULRICH (Backend Developer & IA Specialist)
 import { SkillsData, Project, Certification, Education, Leadership, Experience } from "@/types";
 
 // ============================================
@@ -6,10 +6,12 @@ import { SkillsData, Project, Certification, Education, Leadership, Experience }
 // ============================================
 
 const backendSkills = [
-  { name: "Spring Boot (Java)" },
-  { name: "Django (Python)" },
-  { name: "NestJS" },
-  { name: "Node.js" },
+  { name: "Python" },
+  { name: "Java (Spring Boot)" },
+  { name: "Node.js / NestJS" },
+  { name: "Django" },
+  { name: "API REST" },
+  { name: "Microservices" },
 ];
 
 const frontendSkills = [
@@ -17,27 +19,33 @@ const frontendSkills = [
   { name: "Next.js" },
   { name: "TypeScript" },
   { name: "JavaScript" },
-  { name: "Flutter" },
+  { name: "HTML / CSS" },
 ];
 
 const databaseSkills = [
   { name: "PostgreSQL" },
   { name: "MySQL" },
+  { name: "MongoDB" },
+  { name: "Redis" },
 ];
 
 const toolsAndMethodsSkills = [
   { name: "Git / GitHub" },
-  { name: "Docker" },
-  { name: "Postman" },
-  { name: "Figma" },
+  { name: "Docker / Kubernetes" },
+  { name: "Linux / Bash" },
   { name: "API REST" },
-  { name: "UML" },
   { name: "Agile/Scrum" },
-  { name: "Jira" },
+  { name: "CI/CD Pipelines" },
 ];
 
-// Pas de spécialité IA pour Steven — tableau vide pour éviter l'erreur .map()
-const aiDataSkills: { name: string }[] = [];
+const aiDataSkills = [
+  { name: "Machine Learning" },
+  { name: "NLP (Natural Language Processing)" },
+  { name: "CNN (Convolutional Neural Networks)" },
+  { name: "TensorFlow / PyTorch" },
+  { name: "Systèmes Multi-Agents" },
+  { name: "Data Analysis" },
+];
 
 export const skillsData: SkillsData = {
   backend: backendSkills,
@@ -53,32 +61,52 @@ export const skillsData: SkillsData = {
 
 export const projectsData: Project[] = [
   {
-    id: "ima-frontend",
+    id: "multi-agent-system",
     category: "professional",
-    period: "2025",
-    mainImageUrl: "/images/projects/ima.png",
-    technologies: ["React.js", "Next.js", "TypeScript", "REST API", "Laravel"],
+    period: "2024-2025",
+    mainImageUrl: "/images/projects/multi-agent-system.png",
+    technologies: ["Python", "NLP", "Multi-Agents", "Flask", "PostgreSQL"],
     repoUrl: undefined,
     isFeatured: true,
     isActive: true,
   },
   {
-    id: "fullstack-app",
+    id: "cnn-image-classification",
     category: "personal",
-    period: "2025",
-    mainImageUrl: "/images/projects/fullstack-app.png",
-    technologies: ["Spring Boot", "Java", "React.js", "Next.js", "PostgreSQL"],
-    repoUrl: "https://github.com/MBIAMY",
+    period: "2024",
+    mainImageUrl: "/images/projects/cnn-classifier.png",
+    technologies: ["Python", "TensorFlow", "CNN", "OpenCV", "Jupyter"],
+    repoUrl: "https://github.com/steve-ulrich",
     isFeatured: true,
     isActive: true,
   },
   {
-    id: "data-dashboard",
+    id: "banking-backend",
+    category: "professional",
+    period: "2023-2024",
+    mainImageUrl: "/images/projects/banking-system.png",
+    technologies: ["Java", "Spring Boot", "PostgreSQL", "Kubernetes", "Microservices"],
+    repoUrl: undefined,
+    isFeatured: true,
+    isActive: true,
+  },
+  {
+    id: "nlp-text-analyzer",
     category: "personal",
     period: "2024",
-    mainImageUrl: "/images/projects/dashboard.png",
-    technologies: ["React.js", "JavaScript", "Chart.js", "REST API"],
-    repoUrl: "https://github.com/MBIAMY",
+    mainImageUrl: "/images/projects/nlp-analyzer.png",
+    technologies: ["Python", "NLP", "NLTK", "spaCy", "React"],
+    repoUrl: "https://github.com/steve-ulrich",
+    isFeatured: false,
+    isActive: true,
+  },
+  {
+    id: "web-admin-dashboard",
+    category: "professional",
+    period: "2023",
+    mainImageUrl: "/images/projects/admin-dashboard.png",
+    technologies: ["React", "TypeScript", "Next.js", "Node.js", "PostgreSQL"],
+    repoUrl: undefined,
     isFeatured: false,
     isActive: true,
   },
@@ -91,18 +119,13 @@ export const projectsData: Project[] = [
 export const certificationsData: Certification[] = [
   {
     id: "java-epfl",
-    imageUrl: "/images/certifs/java-epfl.png",
-    pdfUrl: "/certifs/java-programming-certification.pdf",
+    imageUrl: "/images/certifs/java-programming.png",
+    pdfUrl: "/certifs/java-programming-epfl.pdf",
   },
   {
-    id: "web-dev-ucdavis",
-    imageUrl: "/images/certifs/web-dev-ucdavis.png",
-    pdfUrl: "/certifs/web-development-certification.pdf",
-  },
-  {
-    id: "api-rest-oc",
-    imageUrl: "/images/certifs/api-rest-oc.png",
-    pdfUrl: "/certifs/api-rest-certification.pdf",
+    id: "ml-deeplearning",
+    imageUrl: "/images/certifs/ml-certification.png",
+    pdfUrl: "/certifs/machine-learning-cert.pdf",
   },
 ];
 
@@ -112,14 +135,14 @@ export const certificationsData: Certification[] = [
 
 export const educationData: Education[] = [
   {
-    id: "engineering-degree",
-    startDate: "2021",
-    endDate: "current",
+    id: "enspy-engineering",
+    startDate: "2020",
+    endDate: "2025",
   },
   {
-    id: "bachelor-maths",
-    startDate: "2020",
-    endDate: "2023",
+    id: "dschang-bachelor",
+    startDate: "2018",
+    endDate: "2020",
   },
 ];
 
@@ -130,8 +153,8 @@ export const educationData: Education[] = [
 export const leadershipData: Leadership[] = [
   {
     id: "club-gi",
-    startDate: "2021",
-    endDate: "2025",
+    startDate: "2023",
+    endDate: "current",
   },
 ];
 
@@ -140,7 +163,8 @@ export const leadershipData: Leadership[] = [
 // ============================================
 
 export const experienceData: Experience[] = [
-  { id: "icorp-frontend", period: "Jan. 2025 – Déc. 2025" },
-  { id: "alanya",         period: "Juil. 2025 – Sept. 2025" },
-  { id: "decatechs",      period: "Juil. 2024 – Sept. 2024" },
+  { id: "afriland", period: "Jan. 2024 – Déc. 2024" },
+  { id: "enspy-projects", period: "Sept. 2023 – Déc. 2023" },
+  { id: "bandesoft", period: "Juil. 2023 – Août 2023" },
+  { id: "uni2grow", period: "Mars 2023 – Juil. 2023" },
 ];  
